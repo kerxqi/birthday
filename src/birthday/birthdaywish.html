@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 GEE!🎂</title>
+    <style>
+        body {
+          text-align: center;
+          background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+          font-family: Arial, sans-serif;
+          padding: 20px;
+        }
+        h1 {
+          color: #d63384;
+          font-size: 2.5rem;
+        }
+        .btn {
+          padding: 15px 30px;
+          margin: 10px;
+          font-size: 18px;
+          background-color: #ff69b4;
+          color: white;
+          border: none;
+          border-radius: 10px;
+          cursor: pointer;
+        }
+        .btn:hover {
+          background-color: #e85d50;
+        }
+        img {
+          max-width: 80%;
+          margin-top: 20px;
+          display: none;
+          border-radius: 15px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎂 生日快乐 GEE! 🎁</h1>
+<p id="stepText">点击下面按钮开始你的生日惊喜！</p>
+<div id="step1">
+    <button class="btn" onclick="checkBirthday()">开始</button>
+</div>
+
+<div id="choices" style="display:none;">
+    <p>你要礼物还是蛋糕？</p>
+    <button class="btn" onclick="choose('gift')">🎁 礼物</button>
+    <button class="btn" onclick="choose('cake')">🍰 蛋糕</button>
+</div>
+
+<img id="giftImage" src="https://i.ebayimg.com/images/g/rKoAAOSwsudkj2Zr/s-l1600.webp" alt="礼物">
+
+
+<audio controls>
+    <source src="Watsons Kaw Kaw Deals ft Jinnyboy & Ayda Jebat.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function checkBirthday() {
+        let isBirthday = confirm("Is it YOUR BIRTHDAY MONTH?");
+        if(isBirthday){
+            alert("🎂 生日快乐！愿你天天开心，梦想成真！");
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('choices').style.display = 'block';
+         
+        }
+        else {
+            alert("那下次再来吧～ 😊");
+        }
+    }
+
+    function choose(option) {
+        if(option === 'gift'){
+            alert("🎁 请收下你的礼物：一整年的好运和幸福！✨");
+            alert("再按！🎁");
+            alert("Check Your Mailbox OUTSIDE！🎁");
+            document.getElementById('giftImage').style.display = 'block';
+            // 播放音乐
+
+        } else {
+            alert("🍰 蛋糕太甜啦～！😋 重新选吧！");
+        }
+
+    }
+</script>
+
+</body>
+</html>
